@@ -1,0 +1,5 @@
+﻿# Generated programs and build files
+*.exe
+*.o
+*.obj
+build/

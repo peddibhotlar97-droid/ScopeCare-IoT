@@ -1,0 +1,10 @@
+﻿condition,repeat,date_time,elapsed_since_switch_off_s,reference_temperature_c,sensor_temperature_c,error_c,mounting_and_notes
+Condition_A,1,,,,,,
+Condition_A,2,,,,,,
+Condition_A,3,,,,,,
+Condition_B,1,,,,,,
+Condition_B,2,,,,,,
+Condition_B,3,,,,,,
+Condition_C,1,,,,,,
+Condition_C,2,,,,,,
+Condition_C,3,,,,,,

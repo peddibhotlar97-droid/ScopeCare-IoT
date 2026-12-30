@@ -1,0 +1,38 @@
+{
+  "src/ds18b20_sensor.cpp": {
+    "sha256_original_bytes": "23c7ea41a2a164cf9c413ceeef155909887b9c55f7198b542853d77fd2a4791b",
+    "sha256_lf_line_endings": "2dd4c6c71387c136e3f1d5f2ebf6348fda2b992b1eb810c437375210791f6a02"
+  },
+  "src/ds18b20_sensor.h": {
+    "sha256_original_bytes": "c5d36e626d7b949d4222b9b8625df30ded3b2ca9b20103f8fab473e82e49ea6f",
+    "sha256_lf_line_endings": "c5d36e626d7b949d4222b9b8625df30ded3b2ca9b20103f8fab473e82e49ea6f"
+  },
+  "src/temperature.cpp": {
+    "sha256_original_bytes": "59f0dd5323c551e5df9b8921313fab32b3bf85ebec830028ff00c28cbc85335e",
+    "sha256_lf_line_endings": "0a1e425abe45d8a06327eb0be1a0a4e17300accc1bf60b834836fc2781203cd4"
+  },
+  "src/temperature.h": {
+    "sha256_original_bytes": "8bf964db5a8815f06e5ae1982bf113ff3517faf4459764e76ea2bee249d1a867",
+    "sha256_lf_line_endings": "d658f1d0e53e6c78b55c3592cfa27f98617ccac555b0b28dbbf140954491de61"
+  },
+  "tests/fakes/Arduino.h": {
+    "sha256_original_bytes": "3d5cb6c3f5ce085dec9659549a58564197ab384c3c3987e332cbe7eaf4f0a038",
+    "sha256_lf_line_endings": "12de31fda7f09e0cd5c05722d0c522d13b63b153faf37d6fa5365c89c4a4df16"
+  },
+  "tests/fakes/DallasTemperature.h": {
+    "sha256_original_bytes": "9265ebec9c78e0637481e33a973c2a7702ebde19fb349fdf4f790b1dc83cd5d2",
+    "sha256_lf_line_endings": "28c4061a5318a35f83641bf8445f572a4b1dd88d4445a15f3d3bda6132a96e18"
+  },
+  "tests/fakes/OneWire.h": {
+    "sha256_original_bytes": "28e77e1f90de8f4e2a0fd1e648ff45042e652c2a9f88b4064d88bf3d31cac811",
+    "sha256_lf_line_endings": "4983b3be0e5244a873711f03ee7747344ddc249a246031b76206256b595935ed"
+  },
+  "tests/test_sensor.cpp": {
+    "sha256_original_bytes": "bd2bded72c12e54126d0fc960edfac0b7f45adcb1c2e7bbda4b6cac46a60ad6d",
+    "sha256_lf_line_endings": "075334c6196dada685096d20de7e32e0153e29acf045f5bab5ff6451dc298c9d"
+  },
+  "tests/test_temperature.cpp": {
+    "sha256_original_bytes": "fe92bde39e93e26fca970f11eeb61ad4f38ab2c23fc2bd643318ff197e7b9b8b",
+    "sha256_lf_line_endings": "8ef18225ff398a318e07bb104e30948682f2e7a285a75ea9c22157e0a86b60a5"
+  }
+}

@@ -1,0 +1,10 @@
+﻿Source: command executed in this Windows PowerShell session.
+UTC start: 2026-12-30T09:41:16.2849595Z
+Executable: C:\Program Files\Arduino CLI\arduino-cli.exe
+Arguments: lib list
+--- command output ---
+Name              Installed Available    Location Description
+DallasTemperature 4.0.6     -            user     -
+OneWire           2.3.8     -            user     -
+
+Exit code: 0

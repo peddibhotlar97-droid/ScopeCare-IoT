@@ -1,0 +1,24 @@
+Source: actual command executed in the assistant Linux environment.
+UTC start: 2026-12-30T09:32:12.131259+00:00
+Working directory: module root (firmware/temperature/)
+Command: /workspace/scratch/0910329ab7c2/tmp/neha-review/bin/test_sensor
+--- command output ---
+PASS: Startup result is invalid
+PASS: Conversion waiting is asynchronous
+PASS: Startup requests one conversion
+PASS: No reading before 750 milliseconds
+PASS: Completed conversion produces a valid result
+PASS: No early conversion request
+PASS: Next conversion requested at two seconds
+PASS: Disconnection invalidates the result
+PASS: Sensor is rediscovered after reconnection
+PASS: Reading remains valid at the five-second age boundary
+PASS: Older reading is invalidated
+PASS: Missing sensor at startup stays invalid
+PASS: Sensor connected after startup is discovered
+PASS: Incomplete conversion is rejected
+PASS: Out-of-range sensor value is rejected
+PASS: Conversion timing survives clock rollover
+Checks: 16 | Failures: 0
+
+Exit code: 0

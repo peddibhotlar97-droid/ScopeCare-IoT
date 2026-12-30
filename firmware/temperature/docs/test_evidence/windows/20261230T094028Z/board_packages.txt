@@ -1,0 +1,9 @@
+﻿Source: command executed in this Windows PowerShell session.
+UTC start: 2026-12-30T09:41:13.6037217Z
+Executable: C:\Program Files\Arduino CLI\arduino-cli.exe
+Arguments: core list
+--- command output ---
+ID                 Installed Latest Name
+Heltec-esp32:esp32 3.3.8     3.3.8  Heltec ESP32 Series Arduino Develop Environment
+
+Exit code: 0

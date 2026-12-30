@@ -1,0 +1,8 @@
+﻿mode,measured_current_ma,duration_per_cycle_s,supply_voltage_v,measurement_method,notes
+Idle,,,,,
+Sensing_only,,,,,
+Yellow_LED_on,,,,,
+Green_LED_on,,,,,
+Red_LED_on,,,,,
+Radio_transmission,,,,,
+Other_combined_activity,,,,,

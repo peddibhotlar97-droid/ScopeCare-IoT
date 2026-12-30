@@ -1,0 +1,8 @@
+Evidence source: assistant-executed rerun, not a run on Neha's laptop.
+UTC started: 2026-12-30T09:32:10.716533+00:00
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Hardware sensor: none
+Heltec build in this environment: not attempted; arduino-cli unavailable
+Toolchain details: compiler_version.txt
+Source provenance: files from Neha_GitHub_Upload_20261230_100356.zip; hashes in source_sha256.json
+Hash note: Git may normalize CRLF line endings; the manifest includes original-byte and LF-normalized hashes.
