@@ -1,0 +1,11 @@
+﻿Source: command executed in this Windows PowerShell session.
+UTC start: 2026-12-30T09:40:28.2142566Z
+Executable: C:\msys64\ucrt64\bin\g++.exe
+Arguments: --version
+--- command output ---
+g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Exit code: 0

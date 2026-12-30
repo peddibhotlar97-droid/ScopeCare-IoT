@@ -1,0 +1,4 @@
+﻿UTC run: 2026-12-30T09:40:28.1947928Z
+Platform: Microsoft Windows NT 10.0.26300.0
+PowerShell: 5.1.26100.10248
+Sensor and evaluation sources: existing module; no hardware is accessed by laptop tests.

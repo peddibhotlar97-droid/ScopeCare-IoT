@@ -1,4 +1,4 @@
-﻿# Temperature sensor calibration plan
+# Planned lab procedure for temperature calibration
 
 ## Purpose
 Compare the DS18B20 readings with a reference thermometer.

@@ -1,0 +1,6 @@
+﻿Source: command executed in this Windows PowerShell session.
+UTC start: 2026-12-30T09:40:28.8347993Z
+Executable: C:\msys64\ucrt64\bin\g++.exe
+Arguments: -std=c++17 -Wall -Wextra src/temperature.cpp tests/test_temperature.cpp -o build/native/test_temperature.exe
+--- command output ---
+Exit code: 0

@@ -1,4 +1,4 @@
-﻿# Energy measurement and battery-life plan
+# Planned lab procedure for energy measurements
 
 ## Current status
 This is a measurement template. No current or battery-life results

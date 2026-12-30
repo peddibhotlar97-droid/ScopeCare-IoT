@@ -1,0 +1,7 @@
+﻿Source: command executed in this Windows PowerShell session.
+UTC start: 2026-12-30T09:41:12.4418796Z
+Executable: C:\Program Files\Arduino CLI\arduino-cli.exe
+Arguments: version
+--- command output ---
+arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:44Z
+Exit code: 0

@@ -1,0 +1,7 @@
+Source: actual command executed in the assistant Linux environment.
+UTC start: 2026-12-30T09:32:10.718543+00:00
+Working directory: module root (firmware/temperature/)
+Command: g++ -std=c++17 -Wall -Wextra src/temperature.cpp tests/test_temperature.cpp -o /workspace/scratch/0910329ab7c2/tmp/neha-review/bin/test_temperature
+--- command output ---
+
+Exit code: 0

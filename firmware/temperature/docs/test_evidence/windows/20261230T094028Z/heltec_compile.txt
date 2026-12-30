@@ -1,0 +1,8 @@
+﻿Source: command executed in this Windows PowerShell session.
+UTC start: 2026-12-30T09:41:19.2310678Z
+Executable: C:\Program Files\Arduino CLI\arduino-cli.exe
+Arguments: compile --fqbn Heltec-esp32:esp32:heltec_wifi_lora_32_V3 --build-path build/heltec .
+--- command output ---
+Sketch uses 294979 bytes (8%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 21564 bytes (6%) of dynamic memory, leaving 306116 bytes for local variables. Maximum is 327680 bytes.
+Exit code: 0
