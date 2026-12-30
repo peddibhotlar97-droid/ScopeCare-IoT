@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScopeCare dashboard</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #17303f; background: #fff; }
+  h1 { margin-bottom: 0; }
+  .banner { padding: .5rem .75rem; border-radius: 6px; margin: .5rem 0; background: #fff3cd; }
+  .banner.bad { background: #f8d7da; }
+  #state { font-size: 2rem; font-weight: 700; padding: 1rem; border-radius: 8px; background: #eef4f6; text-align: center; }
+  #state.REMINDER, #state.FAULT { background: #f8d7da; }
+  #state.READY_TO_COVER, #state.STORED { background: #d8f0dc; }
+  #state.COOLING { background: #fff3cd; }
+  .old { opacity: .45; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  dd { margin: 0; font-weight: 600; }
+  input, button { font: inherit; padding: .35rem .6rem; }
+</style>
+</head>
+<body>
+<h1>ScopeCare</h1>
+<p>Microscope cover monitor</p>
+<div class="banner" id="sim" hidden>Simulated data. No device is connected.</div>
+<div class="banner bad" id="offline" hidden></div>
+<div class="banner bad" id="stale" hidden></div>
+<div class="banner" id="problems" hidden></div>
+
+<div id="live">
+  <div id="state">UNKNOWN</div>
+  <dl>
+    <dt>Temperature</dt><dd id="temperature">unknown</dd>
+    <dt>Cover</dt><dd id="cover">unknown</dd>
+    <dt>Last contact</dt><dd id="contact">never</dd>
+  </dl>
+</div>
+
+<h2>Reminder delay</h2>
+<dl>
+  <dt>Confirmed by device</dt><dd id="confirmed">unknown</dd>
+  <dt>Requested</dt><dd id="requested">no change requested</dd>
+</dl>
+<form id="form" novalidate>
+  <label for="seconds">New delay (seconds)</label>
+  <input id="seconds" type="number" step="1">
+  <button>Send</button>
+  <p id="message" role="status"></p>
+</form>
+
+<script>
+const $ = id => document.getElementById(id);
+function banner(id, text) { $(id).textContent = text || ""; $(id).hidden = !text; }
+
+async function refresh() {
+  let s;
+  try {
+    s = await (await fetch("/api/status")).json();
+  } catch {
+    banner("offline", "Dashboard server is not reachable.");
+    $("live").classList.add("old");
+    return;
+  }
+  const r = s.reading || {};
+  $("sim").hidden = s.mode !== "simulator";
+  banner("offline", s.connected ? "" : "Not connected to the message service.");
+  banner("stale", s.stale ? (s.reading ? "No recent data. Values below may be out of date." : "Waiting for the first message.") : "");
+  const problems = [s.last_error, ...(r.problems || [])].filter(Boolean);
+  banner("problems", problems.length ? "Data problem: " + problems.join("; ") : "");
+  $("live").classList.toggle("old", s.stale);
+  $("state").textContent = (r.state || "UNKNOWN").replaceAll("_", " ");
+  $("state").className = r.state || "";
+  $("temperature").textContent = r.temperature_c == null ? "unknown" : r.temperature_c.toFixed(1) + " °C";
+  $("cover").textContent = r.cover_present == null ? "unknown" : r.cover_present ? "on" : "off";
+  $("contact").textContent = s.last_contact ? new Date(s.last_contact * 1000).toLocaleTimeString() + " (" + Math.round(s.age_s) + " s ago)" : "never";
+  $("confirmed").textContent = s.confirmed_delay_s == null ? "unknown" : s.confirmed_delay_s + " s";
+  $("requested").textContent = s.requested_delay_s == null ? "no change requested" : s.requested_delay_s + " s (" + (s.request_status === "pending" ? "waiting for device" : "confirmed") + ")";
+  $("seconds").placeholder = s.delay_min_s + " to " + s.delay_max_s;
+}
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const text = $("seconds").value.trim();
+  try {
+    const response = await fetch("/api/delay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ seconds: text === "" ? null : Number(text) })
+    });
+    const body = await response.json();
+    $("message").textContent = response.ok ? "Sent. It applies after the device's next message." : body.error;
+  } catch {
+    $("message").textContent = "Dashboard server is not reachable. Nothing was sent.";
+  }
+  refresh();
+});
+
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
